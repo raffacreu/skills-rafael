@@ -1,8 +1,8 @@
 # skills-rafael
 
-Repositório mestre de **Agent Skills** de Rafael dos Santos Rocha.
+Repositório mestre de **Agent Skills** de Rafael dos Santos Rocha — **genérico para qualquer projeto**.
 
-Cada pasta é uma skill com um `SKILL.md`. O objetivo é versionar playbooks reutilizáveis e ligá-los aos harnesses (Cursor, Claude Code, Codex, …) via path ou symlink — sem copiar o texto para cada projeto.
+Cada pasta é uma skill com um `SKILL.md`. Ligue aos harnesses (Cursor, Claude Code, Codex, …) via path ou symlink. Regras específicas de um app (stack, DoD, tenancy) ficam no `AGENTS.md` / regras daquele repositório; estas skills são playbooks reutilizáveis.
 
 > Conteúdo **original**. Skills de terceiros são inspiração, não cópia verbatim.
 
@@ -19,18 +19,18 @@ Cada pasta é uma skill com um `SKILL.md`. O objetivo é versionar playbooks reu
 | `verify-before-done` | Evidência antes de declarar “pronto” |
 | `project-bootstrap` | Ligar skills / projeto novo |
 
-### UI — casa-rotinas (SvelteKit, pt-BR, R14–R16)
+### UI (qualquer stack — siga o contrato do projeto)
 
 | Skill | Uso |
 | --- | --- |
-| `mobile-first-pass` | 375px → 1280px, targets ≥ 44px |
+| `mobile-first-pass` | Viewport estreito → desktop; targets de toque |
 | `ui-states-pass` | empty / loading / error + CTA |
-| `a11y-casa` | labels, aria-label, foco em modal, Esc |
-| `ptbr-ui-copy` | Microcopy pt-BR; código em inglês |
-| `svelte-ui-slice` | Fatia UI no padrão do repo (runes, lib/api, Tailwind) |
-| `household-flow-ux` | Fluxos do casal no celular (Today, compras, …) |
+| `a11y-pass` | labels, aria-label, foco/Esc em modal |
+| `ui-copy` | Microcopy no idioma do produto |
+| `ui-slice` | Fatia vertical de UI alinhada às convenções do repo |
+| `product-flow-ux` | Jornadas: poucos passos, sem dead-ends |
 
-### Craft visual (composable; produto ou promo)
+### Craft visual (produto ou promo)
 
 | Skill | Uso |
 | --- | --- |
@@ -40,12 +40,12 @@ Cada pasta é uma skill com um `SKILL.md`. O objetivo é versionar playbooks reu
 | `spacing-rhythm` | Escala de espaço e ritmo |
 | `layout-flex` | Flex/grid, overflow, min/max, colapso |
 
-**Compose tip (casa-rotinas):** `svelte-ui-slice` + `mobile-first-pass` + `ui-states-pass` + `a11y-casa` + `ptbr-ui-copy`; no fim `verify-before-done`. Para visual: `anti-ai-ui` → `visual-direction` → `typography-color` → `spacing-rhythm` → `layout-flex`.
+**Compose tip:** `ui-slice` + `mobile-first-pass` + `ui-states-pass` + `a11y-pass` + `ui-copy`; no fim `verify-before-done`. Craft: `anti-ai-ui` → `visual-direction` → `typography-color` → `spacing-rhythm` → `layout-flex`.
 
 ## Uso com Cursor / Agent Skills
 
 1. Clone em path estável (ex.: `~/Projects/skills-rafael`).
-2. Symlinks em `~/.cursor/skills/<nome>` (ou só as skills do projeto em `.cursor/skills/`).
+2. Symlinks em `~/.cursor/skills/<nome>` (ou subset no `.cursor/skills/` do app).
 3. Invoque pelo nome no chat; reinicie sessão após adicionar skills.
 
 ```bash
@@ -58,7 +58,7 @@ for skill in "$REPO"/*/; do
 done
 ```
 
-Docs do Project: `docs/meu-repositorio-skills.md`, `docs/skills-ui-ux.md`.
+Docs do Project: sob `/cursor/stores/self/docs/` (ex. `meu-repositorio-skills.md`, `skills-ui-ux.md`).
 
 ## Adicionar uma skill
 
@@ -66,7 +66,6 @@ Docs do Project: `docs/meu-repositorio-skills.md`, `docs/skills-ui-ux.md`.
 mkdir nova-skill
 # escreva nova-skill/SKILL.md (frontmatter name + description)
 git add nova-skill && git commit -m "skill: adiciona nova-skill"
-# recrie symlink nos harnesses
 ```
 
 ## Privacidade

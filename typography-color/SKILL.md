@@ -19,7 +19,7 @@ Decisões de tipo e cor que funcionam em **produto** e em marketing, sem cair no
 
 - Defina: fundo, superfície, texto, texto muted, borda, **um** accent, estados (perigo/sucesso) — de preferência via variáveis/tokens do projeto.
 - Contraste: texto normal ≥ ~4.5:1 sobre o fundo; UI crítica ≥ 3:1.
-- **Nunca** só cor para estado (atrasada/ok) — some texto ou ícone (`a11y-casa`).
+- **Nunca** só cor para estado (erro/ok) — some texto ou ícone (`a11y-pass`).
 - Accent para ação primária e links — não pinte bordas e ícones todos de accent.
 - Dark mode só se o produto já tiver; não invente no meio de um milestone.
 

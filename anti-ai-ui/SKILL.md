@@ -5,7 +5,7 @@ description: Evitar o visual genérico de UI gerada por IA — clichês de cor, 
 
 # Anti-AI UI
 
-Objetivo: a interface **não** deve parecer o default estatístico de modelos. Serve para app utilitário **e** superfícies promocionais — ajuste a ousadia ao contexto (casa-rotinas = calmo e legível; landing = pode ser mais expressiva).
+Objetivo: a interface **não** deve parecer o default estatístico de modelos. Serve para app utilitário **e** superfícies promocionais — ajuste a ousadia ao contexto (utilitário = calmo e legível; landing = pode ser mais expressiva).
 
 ## Clichês proibidos (recusar / reverter)
 
@@ -27,11 +27,11 @@ Objetivo: a interface **não** deve parecer o default estatístico de modelos. S
 5. **Atmosfera com medida** — gradiente/textura/imagem só se servir ao produto; em app de lista, **clareza > ornamento**.
 6. **Cards** — default sem card; use container só quando a interação/agrupamento exige. Hero nunca é “card grid”.
 
-## Produto utilitário (ex.: casa-rotinas)
+## Produto utilitário
 
 - Prefira superfície limpa, contraste alto, accent discreto, listas escaneáveis.
-- Não importe “landing hero” para Today/Compras.
-- Motion: no máximo feedback de ação (complete/check), não entrance em cascata em cada linha.
+- Não importe “landing hero” para telas de tarefa do dia a dia.
+- Motion: no máximo feedback de ação, não entrance em cascata em cada linha.
 
 ## Método
 

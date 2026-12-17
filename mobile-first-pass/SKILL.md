@@ -1,45 +1,41 @@
 ---
 name: mobile-first-pass
-description: Revisar ou implementar UI mobile-first a 375px (depois 1280px), com touch targets >= 44px e layout que não quebra no telefone. Use em telas novas, passadas visuais de milestone ou quando o usuário citar R15 / mobile-first / viewport.
+description: Revisar ou implementar UI mobile-first (viewport estreito primeiro, depois desktop), com touch targets adequados e layout que não quebra no telefone. Use em telas novas ou passadas visuais de responsividade.
 ---
 
 # Mobile-First Pass
 
-Alinhado a **R15** do `casa-rotinas` (`AGENTS.md`): desenhe a **375px** primeiro; verifique em **1280px** depois. Targets de toque **≥ 44×44 CSS px**.
+Desenhe o **viewport estreito primeiro** (referência comum: ~375px); verifique um desktop amplo depois (ex. ~1280px). Targets de toque **≥ 44×44 CSS px** para ações frequentes (acima do mínimo WCAG 24px quando o layout permitir).
 
 ## Quando usar
 
-- Nova rota ou formulário
-- Antes de marcar milestone “done” (DoD pede 375 e 1280)
-- Débito “passada visual em browser real”
+- Nova rota, formulário ou componente interativo
+- Antes de declarar uma fatia de UI pronta
+- Débitos de “só conferi no desktop”
 
 ## Método
 
-1. **Liste as telas** tocadas pelo pedido (rotas reais: `/`, `/shopping/[id]`, etc.).
-2. **375px primeiro** — implemente ou revise como se só existisse o telefone:
-   - Conteúdo principal legível sem zoom horizontal.
-   - Nav inferior / ações primárias alcançáveis com o polegar.
-   - Sem depender de hover.
-   - Sem scroll horizontal acidental; `min-w-0` em filhos de flex quando o texto for longo.
-3. **Targets** — botões, checkboxes, linhas clicáveis de lista: área útil ≥ 44px (padding conta). Ícones apertados: aumente hit area, não só o glyph.
-4. **1280px** — confirme que não “estica feio”: largura máxima sensata do conteúdo, sem faixa vazia inútil nem linha de texto kilométrica. Não invente sidebar/dashboard se o produto é lista + detalhe no celular.
-5. **Colapso responsivo** — stacks verticais no mobile; no desktop, só reorganize se melhorar o fluxo (não clone layout de SaaS).
+1. **Liste as telas** tocadas pelo pedido.
+2. **Estreito primeiro** — legível sem zoom horizontal; ações primárias alcançáveis; sem depender de hover; sem scroll horizontal acidental (`min-w-0` em filhos de flex com texto longo).
+3. **Targets** — botões, checkboxes, linhas clicáveis: área útil ≥ 44px (padding conta).
+4. **Desktop** — `max-width` sensato; não invente sidebar/dashboard se o produto é lista + detalhe.
+5. **Colapso** — stack no mobile; no desktop, reorganize só se melhorar o fluxo.
 
 ## Anti-padrões
 
-- Desktop-first com media query “remendo” no final
-- `w-[480px]` fixo sem alternativa fluida
-- Tabelas largas sem alternativa mobile (cards/lista)
-- Pill/chips densos demais para o polegar
+- Desktop-first com media query “remendo”
+- Larguras fixas sem alternativa fluida
+- Tabelas largas sem alternativa mobile
+- Chips/pills densos demais para o polegar
 
 ## Saída
 
 ```
 Telas: …
-375px: ok | problemas (liste)
-1280px: ok | problemas
-Targets < 44px: …
-Veredito: passa | ajustar antes
+Mobile: ok | problemas
+Desktop: ok | problemas
+Targets curtos: …
+Veredito: passa | ajustar
 ```
 
-Compose com `ui-states-pass`, `a11y-casa` e `layout-flex` no mesmo lote de UI.
+Compose com `ui-states-pass`, `a11y-pass` e `layout-flex`.

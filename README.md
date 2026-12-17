@@ -1,6 +1,6 @@
 # skills-rafael
 
-Repositório mestre de **Agent Skills** de Rafael Rocha — **genérico para qualquer projeto**.
+Repositório mestre de **Agent Skills** de [@raffacreu](https://github.com/raffacreu) — **genérico para qualquer projeto**.
 
 Cada pasta é uma skill com um `SKILL.md`. Ligue aos harnesses (Cursor, Claude Code, Codex, …) via path ou symlink. Regras específicas de um app (stack, DoD, tenancy) ficam no `AGENTS.md` / regras daquele repositório; estas skills são playbooks reutilizáveis.
 

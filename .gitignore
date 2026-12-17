@@ -1,0 +1,35 @@
+# Ambientes e caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ai-jail/
+.DS_Store
+
+# Binários e mídia pesada — skills são texto
+*.pdf
+*.zip
+*.tar.gz
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+
+# Credenciais e material sensível
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+*credential*
+*.p12
+*.pfx
+
+# Saídas locais de harness / agentes
+.fact-check/
+/tmp/
+*.log
